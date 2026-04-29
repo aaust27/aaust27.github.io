@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Old Photo Fixer</title>
+  <!-- Tailwind CSS from CDN for quick styling -->
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    /* Additional custom styles */
+    .drop-zone {
+      border: 2px dashed #ddd;
+      border-radius: 0.5rem;
+      padding: 2rem;
+      text-align: center;
+      transition: background-color 0.2s ease;
+    }
+    .drop-zone.dragover {
+      background-color: #f0f9ff;
+    }
+    canvas {
+      background-color: #f8fafc;
+      border: 1px solid #e5e7eb;
+    }
+    /* Hide file input */
+    #fileInput {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <header class="py-6 text-center">
+    <h1 class="text-3xl font-bold">Old Photo Fixer</h1>
+    <p class="mt-2 text-sm text-gray-600">Drag and drop your old photo and adjust the sliders to restore it</p>
+  </header>
+  <main class="max-w-5xl mx-auto px-4 pb-12">
+    <!-- Drop zone for drag and drop -->
+    <div id="dropZone" class="drop-zone cursor-pointer">
+      <p class="text-lg">Drag & drop an image here or <span class="text-blue-600 underline">click to select</span></p>
+      <input id="fileInput" type="file" accept="image/*">
+    </div>
+    <!-- Canvas containers -->
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+      <div>
+        <h2 class="text-xl font-semibold mb-2">Original</h2>
+        <canvas id="originalCanvas" class="w-full h-auto" width="512" height="512"></canvas>
+      </div>
+      <div>
+        <h2 class="text-xl font-semibold mb-2">Restored</h2>
+        <canvas id="processedCanvas" class="w-full h-auto" width="512" height="512"></canvas>
+      </div>
+    </div>
+    <!-- Controls -->
+    <div id="controls" class="mt-8 hidden">
+      <h2 class="text-xl font-semibold mb-4">Adjustments</h2>
+      <div class="space-y-4">
+        <div>
+          <label for="brightness" class="block font-medium">Brightness</label>
+          <input type="range" id="brightness" min="0" max="200" value="100" class="w-full">
+        </div>
+        <div>
+          <label for="contrast" class="block font-medium">Contrast</label>
+          <input type="range" id="contrast" min="0" max="200" value="100" class="w-full">
+        </div>
+        <div>
+          <label for="saturation" class="block font-medium">Saturation</label>
+          <input type="range" id="saturation" min="0" max="200" value="100" class="w-full">
+        </div>
+        <div>
+          <label for="denoise" class="block font-medium">Denoise (Blur)</label>
+          <input type="range" id="denoise" min="0" max="8" value="0" step="0.5" class="w-full">
+        </div>
+        <div>
+          <label for="sharpen" class="block font-medium">Sharpen</label>
+          <input type="range" id="sharpen" min="0" max="5" value="0" step="0.1" class="w-full">
+        </div>
+      </div>
+      <div class="mt-6">
+        <button id="downloadBtn" class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50" disabled>
+          Download Restored Image
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center text-xs text-gray-500 py-4">
+    <p>Made with ♥ to give your old photos a new life</p>
+  </footer>
+  
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
